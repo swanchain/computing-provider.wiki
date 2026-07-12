@@ -25,6 +25,20 @@ your local model server (SGLang / vLLM / Ollama / CLIProxyAPI / …)
 
 ---
 
+## Reliability & performance
+
+The provider manages request flow and backend health automatically:
+
+- **Health checking** — each model endpoint is polled every 30s; after 3 consecutive failures a model is reported `unhealthy` and Swan Inference routes traffic away, recovering automatically when it comes back online.
+- **Rate limiting & concurrency** — GPU-aware token-bucket limits plus global and per-model in-flight slots protect your GPU; over-limit requests are rejected with HTTP 429.
+- **Automatic retries** — transient upstream failures (connection refused/reset, 502/503/504, timeouts) are retried with exponential backoff and jitter.
+- **Failure logging** — failed requests are logged with model, latency, and status code, so problems are visible in `cp.log`.
+- **Graceful shutdown** — SIGTERM/SIGINT drains cleanly before tearing down inference subsystems.
+
+Rate limits and concurrency slots can be tuned at runtime via the REST API.
+
+---
+
 ## Prerequisites
 
 - Go 1.21+

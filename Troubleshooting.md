@@ -137,12 +137,6 @@ go run ./cmd/computing-provider run
 
 ---
 
-## `CP Account is empty` warning (Inference mode)
-
-This warning appears when no on-chain wallet account has been created. It is **safe to ignore in Inference mode** — inference does not require an on-chain account. The warning will disappear once you run `computing-provider account create` if you need ECP/ZK-proof functionality.
-
----
-
 ## Logs
 
 ```bash

@@ -12,7 +12,7 @@ The main configuration file lives in your CP repo directory (`~/.swan/computing`
 [API]
   Port = 9085                              # HTTP API port for the local dashboard/REST API
   MultiAddress = "/ip4/127.0.0.1/tcp/9085" # libp2p multiaddress (optional for Inference mode)
-  Domain = ""                              # Wildcard domain for container services (ECP mode)
+  Domain = ""                              # Wildcard domain for container services (unused in inference mode)
   NodeName = "my-provider"                 # Human-readable name shown in the marketplace
   pricing = false                          # Enable resource pricing
   AutoDeleteImage = false                  # Auto-remove Docker images after task completion
@@ -51,16 +51,6 @@ export INFERENCE_API_KEY=sk-prov-your-key
 ```toml
 [RPC]
   SWAN_CHAIN_RPC = "https://mainnet-rpc01.swanchain.io"
-```
-
-### [UBI] (ZK-Proof mode only)
-
-```toml
-[UBI]
-  UbiEnginePk = "0x..."
-  EnableSequencer = true    # Submit via sequencer to reduce gas
-  AutoChainProof = true     # Fallback to chain when sequencer unavailable
-  VerifySign = true
 ```
 
 ---

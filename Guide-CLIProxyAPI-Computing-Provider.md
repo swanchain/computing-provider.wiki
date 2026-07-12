@@ -6,7 +6,7 @@
 
 ## The idea
 
-The computing-provider forwards inference requests to any OpenAI-compatible HTTP endpoint listed in `models.json`. [CLIProxyAPI](https://github.com/swanchain/CLIProxyAPI) turns a ChatGPT OAuth session into exactly that — a local OpenAI-compatible server serving `gpt-5.5`, `gpt-5.4`, and `gpt-5.4-mini`.
+The computing-provider forwards inference requests to any OpenAI-compatible HTTP endpoint listed in `models.json`. [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) turns a ChatGPT OAuth session into exactly that — a local OpenAI-compatible server serving `gpt-5.5`, `gpt-5.4`, and `gpt-5.4-mini`.
 
 Neither binary needs modification. The integration is two config files.
 
@@ -27,7 +27,7 @@ gpt-5.5 / gpt-5.4 / gpt-5.4-mini
 
 ## Step 1 — Run CLIProxyAPI
 
-Clone and build [swanchain/CLIProxyAPI](https://github.com/swanchain/CLIProxyAPI), authenticate with your ChatGPT account, then start the server:
+Clone and build [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI), authenticate with your ChatGPT account, then start the server:
 
 ```yaml
 # config.yaml
@@ -188,4 +188,4 @@ curl http://localhost:8100/v1/chat/completions \
 | Models stay `unknown` health | Confirm CLIProxyAPI is running and `GET /v1/models` returns 200 |
 | `WebSocketURL` connection refused | Confirm swan-inference is running on port 8081; URL must not have `/ws` suffix |
 | Requests return wrong model / benchmarks score 0% | Add `local_model` to `models.json` if the marketplace model name has a prefix (e.g. `openai/gpt-5.5`) that CLIProxyAPI doesn't recognise |
-| Crash at startup — nil pointer in `ubi_service.go` | You are in the `docker` group but the session doesn't have it active. Run `sg docker -c "computing-provider --repo $CP run"` to activate the group for the subprocess |
+| `permission denied` on `docker.sock` at startup | You are in the `docker` group but the session hasn't picked it up. Run `sg docker -c "computing-provider --repo $CP run"` to activate the group for the subprocess, or re-login |
