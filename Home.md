@@ -9,6 +9,7 @@ Swan Chain Computing Provider turns any machine into an AI inference endpoint on
 - **[Inference Mode](Inference-Mode)** — run without a wallet or blockchain setup
 - **[Guides](Guides)**
   - [CLIProxyAPI — Serve GPT-5.x as a Computing Provider](Guide-CLIProxyAPI-Computing-Provider)
+  - [Cydonia 24B v4.3 (AWQ) on 4× RTX 3080](Guide-Cydonia-24B-AWQ-on-4x-RTX-3080)
 - **[WebSocket Protocol](WebSocket-Protocol)** — message types and flow
 - **[Troubleshooting](Troubleshooting)** — common errors and fixes
 
