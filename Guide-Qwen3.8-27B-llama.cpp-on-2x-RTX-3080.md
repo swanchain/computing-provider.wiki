@@ -174,22 +174,7 @@ Cydonia moved from four cards (131K) to two: its 14 GB of AWQ weights leave ~1.8
 
 ## Alternative for MoE models: FreeToken
 
-For **MoE** models (not this one) [FreeToken](https://github.com/FlashML-org/FreeToken) can serve a model far larger than VRAM by keeping routed experts in host RAM and streaming them over PCIe: `Qwen/Qwen3.6-35B-A3B-FP8` ran on **one** RTX 3080 at ~40 tok/s decode, ~500 tok/s prefill (8K KV only). Two things to know:
-
-- Dense models are never offloaded, and neither are a MoE model's attention/embeddings/shared expert — DeepSeek-V4-Flash's 9.4 GB of non-expert weights do not fit a 10 GB card.
-- Its kernels JIT-compile on first run and need `nvcc` matching torch's CUDA plus a C++20 compiler. On Ubuntu 20.04 hosts run it in a container:
-
-```bash
-docker run -d --name freetoken --restart unless-stopped --gpus '"device=2"' --ipc=host \
-  --cpu-shares 262144 -p 30002:1919 -v /path/to/models:/models:ro \
-  nvidia/cuda:13.0.2-devel-ubuntu24.04 sleep infinity
-docker exec freetoken bash -c 'apt-get update -qq && apt-get install -y -qq python3-venv ninja-build \
-  && python3 -m venv /opt/ft && /opt/ft/bin/pip install -q "freetoken[accel]" ninja'
-docker exec -d freetoken /opt/ft/bin/ft serve --model-path /models/Qwen/Qwen3.6-35B-A3B-FP8 \
-  --served-model-name Qwen/Qwen3.6-35B-A3B --host 0.0.0.0 --port 1919 --max-running-requests 2
-```
-
-First start takes ~10 min (expert load + CUDA-graph capture) and the first request another ~100 s (Triton JIT). `ft serve` 0.1.2 selects the GPU via `CUDA_VISIBLE_DEVICES` / `--gpus`, not a `--gpu` flag.
+FreeToken cannot serve this (dense) model, but for MoE models it runs a 35B-A3B on a single RTX 3080 at ~40 tok/s by streaming experts from host RAM. See [FreeToken — Qwen3.8-27B and MoE expert offload on RTX 3080](Guide-FreeToken-Qwen3.8-27B-and-MoE-Offload-on-RTX-3080).
 
 ---
 

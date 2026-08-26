@@ -21,3 +21,9 @@ Serve a 24B model on four consumer 10 GB GPUs with vLLM tensor parallelism, AWQ 
 Serve a 27B dense vision-language model on two consumer 10 GB GPUs with llama.cpp and Unsloth's dynamic 4-bit GGUF — 64K context, image input, thinking off by default — and share the box with a vLLM model on the other GPUs. Includes the KV-cache and CPU-starvation traps that silently kill performance, and a FreeToken note for MoE models.
 
 **Use when:** the model you want has no vLLM-compatible 4-bit checkpoint that fits your VRAM, or you need to split a multi-GPU box between two engines.
+
+### [FreeToken — Qwen3.8-27B and MoE expert offload on RTX 3080](Guide-FreeToken-Qwen3.8-27B-and-MoE-Offload-on-RTX-3080)
+
+Why FreeToken can't serve Qwen3.8-27B (or DeepSeek-V4-Flash) on a 10 GB card, and the MoE model it does serve at ~40 tok/s on a single RTX 3080 — with the CUDA-devel container setup, `ft serve` flags, provider `models.json`, and measured numbers.
+
+**Use when:** you want to run a MoE model larger than your VRAM by keeping experts in host RAM, or need to know up front whether a checkpoint's non-expert weights will fit your GPU.
