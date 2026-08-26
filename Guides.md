@@ -27,3 +27,9 @@ Serve a 27B dense vision-language model on two consumer 10 GB GPUs with llama.cp
 Why FreeToken can't serve Qwen3.8-27B (or DeepSeek-V4-Flash) on a 10 GB card, and the MoE model it does serve at ~40 tok/s on a single RTX 3080 — with the CUDA-devel container setup, `ft serve` flags, provider `models.json`, and measured numbers.
 
 **Use when:** you want to run a MoE model larger than your VRAM by keeping experts in host RAM, or need to know up front whether a checkpoint's non-expert weights will fit your GPU.
+
+### [Benchmark: Qwen3.6-35B-A3B — FreeToken 1× RTX 3080 vs llama.cpp 2× RTX 3080](Benchmark-Qwen3.6-35B-A3B-FreeToken-1x-RTX-3080-vs-llama.cpp-2x-RTX-3080)
+
+Same model, same 32K–64K prompts: prefill, decode, TTFT, end-to-end throughput, VRAM, host RAM/CPU, KV capacity, cold start and cost per million tokens, with a chart. Two cards with everything in VRAM is ~2.4× faster; FreeToken does it on one card for ~15 % more GPU-time per token.
+
+**Use when:** deciding whether to spend one GPU or two on a MoE model.
