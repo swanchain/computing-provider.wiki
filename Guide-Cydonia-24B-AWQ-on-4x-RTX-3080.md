@@ -163,6 +163,28 @@ The provider health-checks `GET /v1/models`, marks the model healthy, and regist
 
 ---
 
+## Variant: 2 GPUs (TP=2, 44K context)
+
+When two of the four cards are needed for another model (see [Qwen3.8-27B on 2× RTX 3080](Guide-Qwen3.8-27B-llama.cpp-on-2x-RTX-3080)), Cydonia runs on GPUs 0–1 with a smaller context:
+
+```bash
+docker run -d --name vllm-cydonia --restart unless-stopped \
+  --gpus '"device=0,1"' --ipc=host --cpu-shares 262144 \
+  -p 30000:8000 \
+  -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+  -v ~/.swan/models/meganovaai/Cydonia-24B-v4.3-AWQ:/models \
+  vllm/vllm-openai:latest \
+  --model /models --served-model-name TheDrummer/Cydonia-24B-v4.3 \
+  --tensor-parallel-size 2 --quantization awq_marlin \
+  --max-model-len 45056 --max-num-seqs 8 --gpu-memory-utilization 0.91 \
+  --kv-cache-dtype fp8 --enforce-eager \
+  --enable-auto-tool-choice --tool-call-parser mistral
+```
+
+The math: 14 GB of AWQ weights over two cards is ~6.9 GB each, leaving ~1.8 GB per card for KV — **48,176 tokens** of fp8 cache, so 44K (`45056`) is the safe ceiling and 64K does not fit. `0.91` utilization was the highest that started on our box (another process holds ~600 MB on GPU 0; `0.93` OOMed, `0.95` was refused). `--cpu-shares 262144` matters on a shared host — with the default weight and a saturated CPU this same server fell to ~3 tok/s; with it, ~30 tok/s.
+
+---
+
 ## See also
 
 - [Inference Mode](Inference-Mode) — running the provider

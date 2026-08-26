@@ -15,3 +15,9 @@ Turn a ChatGPT account into a Swan Chain computing provider — no GPU, no model
 Serve a 24B model on four consumer 10 GB GPUs with vLLM tensor parallelism, AWQ 4-bit weights, and an fp8 KV cache — including the full 131K context window.
 
 **Use when:** you have modest multi-GPU consumer hardware and want to serve a large model that won't fit in fp16, with the real VRAM/context/concurrency tuning worked out.
+
+### [Qwen3.8-27B (GGUF) on 2× RTX 3080 with llama.cpp](Guide-Qwen3.8-27B-llama.cpp-on-2x-RTX-3080)
+
+Serve a 27B dense vision-language model on two consumer 10 GB GPUs with llama.cpp and Unsloth's dynamic 4-bit GGUF — 64K context, image input, thinking off by default — and share the box with a vLLM model on the other GPUs. Includes the KV-cache and CPU-starvation traps that silently kill performance, and a FreeToken note for MoE models.
+
+**Use when:** the model you want has no vLLM-compatible 4-bit checkpoint that fits your VRAM, or you need to split a multi-GPU box between two engines.
