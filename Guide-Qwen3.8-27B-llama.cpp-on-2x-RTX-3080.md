@@ -231,10 +231,10 @@ curl -s http://localhost:<API.Port>/api/v1/computing/inference/health | python3 
 
 | GPUs | Model | Engine | Context | Speed | Port |
 |---|---|---|---|---|---|
-| 0–1 | `TheDrummer/Cydonia-24B-v4.3` | vLLM, AWQ, TP=2 | 44K | ~30 tok/s | 30000 |
+| 0–1 | `zai-org/GLM-4.7-Flash` | llama.cpp, IQ4_XS | 2 × 32K | ~120 tok/s | 30000 |
 | 2–3 | `Qwen/Qwen3.8-27B` | llama.cpp, UD-Q4_K_S | 2 × 32K | ~31 tok/s | 30001 |
 
-Cydonia moved from four cards (131K) to two: its 14 GB of AWQ weights leave ~1.8 GB of KV per card, which is 48K tokens of fp8 cache — 44K is the safe `--max-model-len`. Both containers carry `--cpu-shares 262144` for the reason above.
+GPUs 0–1 previously ran `TheDrummer/Cydonia-24B-v4.3` under vLLM (AWQ, TP=2, 44K — its 14 GB of AWQ weights leave ~1.8 GB of KV per card, so 44K is the safe `--max-model-len`). It was displaced by [GLM-4.7-Flash](Guide-GLM-4.7-Flash-llama.cpp-on-2x-RTX-3080); all three do not fit, needing ~45 GiB of weights against 40 GB of VRAM. Both containers carry `--cpu-shares 262144` for the reason above.
 
 ---
 

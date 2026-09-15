@@ -22,6 +22,12 @@ Serve a 27B dense vision-language model on two consumer 10 GB GPUs with llama.cp
 
 **Use when:** the model you want has no vLLM-compatible 4-bit checkpoint that fits your VRAM, or you need to split a multi-GPU box between two engines.
 
+### [GLM-4.7-Flash (GGUF) on 2× RTX 3080 with llama.cpp](Guide-GLM-4.7-Flash-llama.cpp-on-2x-RTX-3080)
+
+Serve a 31B MoE reasoning model on two consumer 10 GB GPUs at ~120 tok/s with a 64K context. Covers why the vLLM AWQ route dies mid-inference, why `--kv-cache-dtype fp8` cannot work on Ampere, how MLA makes long context far cheaper than it looks, and the concurrency mismatch that got the model auto-disabled off the marketplace.
+
+**Use when:** serving a reasoning or MoE model on modest GPUs, or when a vLLM checkpoint loads fine and then crashes under real traffic.
+
 ### [FreeToken — Qwen3.8-27B and MoE expert offload on RTX 3080](Guide-FreeToken-Qwen3.8-27B-and-MoE-Offload-on-RTX-3080)
 
 Why FreeToken can't serve Qwen3.8-27B (or DeepSeek-V4-Flash) on a 10 GB card, and the MoE model it does serve at ~40 tok/s on a single RTX 3080 — with the CUDA-devel container setup, `ft serve` flags, provider `models.json`, and measured numbers.
